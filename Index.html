@@ -34,3 +34,656 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.92);backdrop-f
 .btn-dark{background:#21262d;color:var(--text);border:1px solid var(--border)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
+/* NAV */
+nav{max-width:1200px;margin:0 auto;padding:14px 16px 0;display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:10px 20px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:800;font-size:15px;border-bottom:none}
+.tab.active{background:var(--card2);color:#fff;border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+.section{display:none}
+.section.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:24px;margin:6px 0 4px}
+.sub{color:var(--muted);margin-bottom:18px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-size:22px;display:block;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+/* CASES */
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.case-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:18px;text-align:center;position:relative;overflow:hidden;transition:.2s}
+.case-card:hover{transform:translateY(-4px);border-color:var(--cc,#f59e0b);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 1px var(--cc,#f59e0b)}
+.case-card::before{content:'';position:absolute;inset:0;background:radial-gradient(300px 150px at 50% 0%,var(--cc,#f59e0b)33,transparent 70%);pointer-events:none}
+.case-icon{font-size:64px;line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));position:relative}
+.case-name{font-weight:900;font-size:17px;margin:10px 0 4px;position:relative}
+.case-desc{color:var(--muted);font-size:12px;min-height:32px;position:relative}
+.case-price{font-size:22px;font-weight:900;color:#7ee787;margin:10px 0;position:relative}
+.case-price small{font-size:12px;color:var(--muted);font-weight:600}
+.case-chances{font-size:11px;color:var(--muted);margin-bottom:12px;position:relative;line-height:1.5}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:800;background:#00000055;border:1px solid var(--border)}
+/* GAMES */
+.games-layout{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+@media(max-width:800px){.games-layout{grid-template-columns:1fr}}
+.game-list{display:flex;flex-direction:column;gap:8px}
+.game-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:14px;border-radius:12px;cursor:pointer;text-align:left;font-weight:800;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.game-btn.active{border-color:var(--accent);background:var(--card2);box-shadow:0 0 0 1px var(--accent)}
+.game-btn small{color:var(--muted);font-weight:600;font-size:12px}
+.game-panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;min-height:420px}
+.game-panel h3{font-size:22px;margin-bottom:6px}
+.bet-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.bet-row input[type=number]{background:#0d1117;border:1px solid var(--border);color:#fff;padding:11px 14px;border-radius:10px;font-size:16px;font-weight:800;width:140px;outline:none}
+.bet-row input:focus{border-color:var(--accent)}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.choice-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.choice{background:#0d1117;border:2px solid var(--border);color:var(--text);padding:12px 16px;border-radius:12px;cursor:pointer;font-weight:800;min-width:110px;text-align:center}
+.choice.active{border-color:var(--accent);background:#2a2100;color:#fbbf24}
+.choice small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.result-box{background:#0d1117;border:1px dashed var(--border);border-radius:14px;padding:20px;text-align:center;margin-top:16px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.big{font-size:52px;line-height:1}
+.dice-face{font-size:72px;letter-spacing:8px}
+.win-text{color:#7ee787;font-weight:900;font-size:20px}
+.lose-text{color:#f87171;font-weight:800}
+.history{margin-top:14px;font-size:13px;color:var(--muted);max-height:120px;overflow:auto;text-align:left;width:100%}
+.history div{padding:4px 0;border-bottom:1px solid #ffffff11}
+/* roulette wheel */
+.wheel{width:220px;height:220px;border-radius:50%;margin:10px auto;position:relative;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;border:8px solid #333;background:conic-gradient(#dc2626 0 48.6%,#111 48.6% 97.1%,#16a34a 97.1% 100%);transition:transform 4s cubic-bezier(.12,.8,.08,1)}
+.wheel::after{content:'🎯';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:28px}
+.wheel-center{background:#0d1117;width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid #444}
+/* slots */
+.slots{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.reel{width:84px;height:84px;background:#0d1117;border:2px solid var(--border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.reel.spinning{animation:reel .12s infinite}
+@keyframes reel{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+/* fortune wheel */
+.fortune{width:240px;height:240px;border-radius:50%;margin:10px auto;border:8px solid #333;position:relative;transition:transform 5s cubic-bezier(.12,.8,.08,1);background:conic-gradient(#ef4444 0 45deg,#f59e0b 45deg 90deg,#22c55e 90deg 135deg,#3b82f6 135deg 180deg,#a855f7 180deg 225deg,#ec4899 225deg 270deg,#eab308 270deg 315deg,#64748b 315deg 360deg)}
+.fortune::after{content:'▼';position:absolute;top:-10px;left:50%;transform:translateX(-50%);color:#fff;font-size:24px;text-shadow:0 2px 4px #000}
+.fortune-labels{position:absolute;inset:0;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 3px #000}
+/* INVENTORY */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.skin-card{border-radius:14px;padding:14px;border:1px solid var(--border);background:linear-gradient(180deg,#ffffff10,#00000033);position:relative;overflow:hidden}
+.skin-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--rc)}
+.skin-icon{font-size:52px;text-align:center;margin:8px 0}
+.skin-weapon{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800}
+.skin-name{font-weight:800;font-size:14px;min-height:38px}
+.skin-rarity{font-size:12px;font-weight:800;color:var(--rc)}
+.skin-price{color:#7ee787;font-weight:900;margin:8px 0}
+.empty{text-align:center;padding:50px 20px;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:16px}
+.empty div{font-size:52px;margin-bottom:10px}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:var(--card2);border:1px solid var(--border);border-radius:20px;max-width:760px;width:100%;padding:24px;text-align:center;max-height:92vh;overflow:auto}
+.strip-wrap{position:relative;overflow:hidden;border-radius:14px;background:#0d1117;border:1px solid var(--border);padding:14px 0;margin:16px 0}
+.strip-wrap::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--accent);transform:translateX(-50%);box-shadow:0 0 12px var(--accent)}
+.strip{display:flex;gap:8px;padding:0 50%;will-change:transform}
+.strip-item{flex:0 0 130px;height:110px;border-radius:12px;padding:10px;text-align:center;border:1px solid var(--border);background:#1c2333}
+.strip-item .ic{font-size:36px}
+.strip-item .nm{font-size:11px;font-weight:800;line-height:1.2;margin-top:4px}
+.strip-item .rr{font-size:10px;font-weight:800}
+.result-skin{border-radius:16px;padding:20px;margin:14px auto;max-width:340px;border:2px solid var(--rc);background:linear-gradient(180deg,#ffffff12,#00000044);box-shadow:0 0 30px var(--rc)55}
+.result-skin .ic{font-size:80px}
+.result-skin .nm{font-size:18px;font-weight:900}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#1f2937;border:1px solid var(--accent);color:#fff;padding:12px 20px;border-radius:12px;font-weight:800;z-index:200;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;width:10px;height:10px;top:-10px;z-index:300;pointer-events:none;border-radius:2px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px;border-top:1px solid var(--border)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="logo">CS <span>GO</span> CASINO<small>КЕЙСЫ • СКИНЫ • ИГРЫ</small></div>
+    <div class="balance-box">
+      <div class="balance"><small>БАЛАНС</small><span id="balanceVal">1000</span> $</div>
+      <button class="btn btn-gold btn-sm" onclick="claimBonus()" id="bonusBtn">🎁 Бонус +500</button>
+      <button class="btn btn-dark btn-sm" onclick="resetGame()">↺ Сброс</button>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="cases" onclick="switchTab('cases')">📦 Кейсы</button>
+  <button class="tab" data-tab="games" onclick="switchTab('games')">🎲 Игры</button>
+  <button class="tab" data-tab="inventory" onclick="switchTab('inventory')">🎒 Инвентарь <span id="invCount" class="badge">0</span></button>
+</nav>
+
+<main>
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><b id="stBalance">1000 $</b><span>Баланс</span></div>
+    <div class="stat"><b id="stCases">0</b><span>Кейсов открыто</span></div>
+    <div class="stat"><b id="stGames">0</b><span>Игр сыграно</span></div>
+    <div class="stat"><b id="stBigWin">0 $</b><span>Макс. выигрыш</span></div>
+    <div class="stat"><b id="stInvVal">0 $</b><span>Инвентарь</span></div>
+  </div>
+
+  <!-- CASES -->
+  <section id="tab-cases" class="section active">
+    <h2>📦 Выбери кейс</h2>
+    <p class="sub">10 кейсов — от обычного за 50$ до божественного за 5000$. Внутри скины на Desert Eagle, AK-47, AWP, пулемёты, ножи, керамбиты и перчатки. Выпавший скин можно продать за деньги!</p>
+    <div class="cases-grid" id="casesGrid"></div>
+    <p class="sub" style="margin-top:18px">💡 Редкость скина: <span style="color:var(--consumer)">Ширпотреб</span> • <span style="color:var(--milspec)">Армейский</span> • <span style="color:var(--restricted)">Запрещённый</span> • <span style="color:var(--classified)">Засекреченный</span> • <span style="color:var(--covert)">Тайный</span> • <span style="color:var(--special)">★ Редкий особый (ножи/перчатки)</span></p>
+  </section>
+
+  <!-- GAMES -->
+  <section id="tab-games" class="section">
+    <h2>🎲 Казино — игры</h2>
+    <p class="sub">Ставь деньги и играй: Кости, Рулетка, Грани, Монетка, Слоты и Колесо фортуны. Выигрыш падает сразу на баланс.</p>
+    <div class="games-layout">
+      <div class="game-list" id="gameList">
+        <button class="game-btn active" onclick="selectGame('dice',this)">🎲 Кости <small>2 кубика • x2 / x4</small></button>
+        <button class="game-btn" onclick="selectGame('roulette',this)">🎡 Рулетка <small>0–36 • до x36</small></button>
+        <button class="game-btn" onclick="selectGame('grani',this)">⬢ Грани <small>угадай грань • x5</small></button>
+        <button class="game-btn" onclick="selectGame('coin',this)">🪙 Монетка <small>орёл / решка • x1.9</small></button>
+        <button class="game-btn" onclick="selectGame('slots',this)">🎰 Слоты <small>3 барабана • до x25</small></button>
+        <button class="game-btn" onclick="selectGame('wheel',this)">🎡 Колесо фортуны <small>до x10</small></button>
+      </div>
+
+      <div class="game-panel">
+        <div class="bet-row">
+          <label style="font-weight:800">Ставка:</label>
+          <input type="number" id="betInput" value="50" min="10" max="100000">
+          <div class="quick">
+            <button class="btn btn-dark btn-sm" onclick="setBet(10)">10</button>
+            <button class="btn btn-dark btn-sm" onclick="setBet(50)">50</button>
+            <button class="btn btn-dark btn-sm" onclick="setBet(100)">100</button>
+            <button class="btn btn-dark btn-sm" onclick="setBet(250)">250</button>
+            <button class="btn btn-dark btn-sm" onclick="setBet(500)">500</button>
+            <button class="btn btn-dark btn-sm" onclick="betHalf()">½</button>
+            <button class="btn btn-dark btn-sm" onclick="betDouble()">×2</button>
+            <button class="btn btn-dark btn-sm" onclick="betMax()">MAX</button>
+          </div>
+        </div>
+
+        <!-- DICE -->
+        <div id="game-dice" class="game-view">
+          <h3>🎲 Кости</h3>
+          <p class="sub">Бросаются 2 кубика. Ставь на сумму.</p>
+          <div class="choice-row" id="diceChoices">
+            <button class="choice active" data-v="over" onclick="pickChoice('diceChoices',this)">Больше 7<small>выигрыш x2</small></button>
+            <button class="choice" data-v="under" onclick="pickChoice('diceChoices',this)">Меньше 7<small>выигрыш x2</small></button>
+            <button class="choice" data-v="equal" onclick="pickChoice('diceChoices',this)">Ровно 7<small>выигрыш x4</small></button>
+          </div>
+          <button class="btn btn-gold" onclick="playDice()" id="diceBtn">🎲 Бросить кости</button>
+          <div class="result-box" id="diceResult"><div class="big">🎲🎲</div><div>Нажми «Бросить кости»</div></div>
+        </div>
+
+        <!-- ROULETTE -->
+        <div id="game-roulette" class="game-view hidden">
+          <h3>🎡 Рулетка</h3>
+          <p class="sub">Крутится колесо 0–36. Красное/чёрное x2, зелёное (0) x14, точное число x36.</p>
+          <div class="choice-row" id="rouletteChoices">
+            <button class="choice active" data-v="red" onclick="pickChoice('rouletteChoices',this)">🔴 Красное<small>x2</small></button>
+            <button class="choice" data-v="black" onclick="pickChoice('rouletteChoices',this)">⚫ Чёрное<small>x2</small></button>
+            <button class="choice" data-v="green" onclick="pickChoice('rouletteChoices',this)">🟢 Зелёное (0)<small>x14</small></button>
+            <button class="choice" data-v="number" onclick="pickChoice('rouletteChoices',this)">🔢 Число<small>x36</small></button>
+          </div>
+          <div class="bet-row"><label>Число (0–36):</label><input type="number" id="rouletteNumber" value="7" min="0" max="36" style="width:90px"></div>
+          <button class="btn btn-red" onclick="playRoulette()" id="rouletteBtn">🎡 Крутить рулетку</button>
+          <div class="result-box" id="rouletteResult"><div class="wheel" id="rouletteWheel"><div class="wheel-center" id="rouletteCenter">?</div></div><div>Выбери ставку и крути!</div></div>
+        </div>
+
+        <!-- GRANI -->
+        <div id="game-grani" class="game-view hidden">
+          <h3>⬢ Грани удачи</h3>
+          <p class="sub">Угадай грань кубика (1–6). Попадание — выигрыш x5!</p>
+          <div class="choice-row" id="graniChoices">
+            <button class="choice active" data-v="1" onclick="pickChoice('graniChoices',this)">1</button>
+            <button class="choice" data-v="2" onclick="pickChoice('graniChoices',this)">2</button>
+            <button class="choice" data-v="3" onclick="pickChoice('graniChoices',this)">3</button>
+            <button class="choice" data-v="4" onclick="pickChoice('graniChoices',this)">4</button>
+            <button class="choice" data-v="5" onclick="pickChoice('graniChoices',this)">5</button>
+            <button class="choice" data-v="6" onclick="pickChoice('graniChoices',this)">6</button>
+          </div>
+          <button class="btn btn-blue" onclick="playGrani()" id="graniBtn">⬢ Бросить грань</button>
+          <div class="result-box" id="graniResult"><div class="big">⬢</div><div>Выбери грань от 1 до 6</div></div>
+        </div>
+
+        <!-- COIN -->
+        <div id="game-coin" class="game-view hidden">
+          <h3>🪙 Монетка</h3>
+          <p class="sub">Орёл или решка? Выигрыш x1.9</p>
+          <div class="choice-row" id="coinChoices">
+            <button class="choice active" data-v="heads" onclick="pickChoice('coinChoices',this)">🦅 Орёл</button>
+            <button class="choice" data-v="tails" onclick="pickChoice('coinChoices',this)">👑 Решка</button>
+          </div>
+          <button class="btn btn-gold" onclick="playCoin()" id="coinBtn">🪙 Подбросить монету</button>
+          <div class="result-box" id="coinResult"><div class="big">🪙</div><div>Орёл или решка?</div></div>
+        </div>
+
+        <!-- SLOTS -->
+        <div id="game-slots" class="game-view hidden">
+          <h3>🎰 Слоты</h3>
+          <p class="sub">3 одинаковых символа — большой выигрыш! 7️⃣7️⃣7️⃣ = x25, другие три — x10, пара — x2.</p>
+          <div class="slots"><div class="reel" id="reel1">🍒</div><div class="reel" id="reel2">⭐</div><div class="reel" id="reel3">💎</div></div>
+          <button class="btn btn-green" onclick="playSlots()" id="slotsBtn">🎰 Крутить слоты</button>
+          <div class="result-box" id="slotsResult"><div>Нажми «Крутить слоты»</div></div>
+        </div>
+
+        <!-- WHEEL -->
+        <div id="game-wheel" class="game-view hidden">
+          <h3>🎡 Колесо фортуны</h3>
+          <p class="sub">Крути колесо и лови множитель: x0, x0.5, x1.5, x2, x3, x5, x10</p>
+          <div class="fortune" id="fortuneWheel"><div
+                                                   <button class="btn btn-gold" onclick="playWheel()" id="wheelBtn">🎡 Крутить колесо</button>
+          <div class="result-box" id="wheelResult"><div>Колесо ждёт тебя!</div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section id="tab-inventory" class="section">
+    <h2>🎒 Инвентарь</h2>
+    <p class="sub">Твои скины. Продавай их за деньги и открывай новые кейсы!</p>
+    <div class="bet-row">
+      <button class="btn btn-green" onclick="sellAll()">💰 Продать всё</button>
+      <button class="btn btn-dark" onclick="sortInventory()">↕ Сортировать по цене</button>
+      <span style="color:var(--muted)">Всего предметов: <b id="invTotalCount" style="color:#fff">0</b> • Стоимость: <b id="invTotalPrice" style="color:#7ee787">0 $</b></span>
+    </div>
+    <div id="inventoryGrid"></div>
+  </section>
+</main>
+
+<footer>CS GO CASINO • Игра на виртуальные деньги • Сделано для GitHub Pages • Баланс сохраняется в браузере</footer>
+
+<!-- CASE OPENING MODAL -->
+<div class="modal" id="caseModal">
+  <div class="modal-box">
+    <h3 id="caseModalTitle" style="font-size:22px">Открываем кейс...</h3>
+    <div class="strip-wrap"><div class="strip" id="strip"></div></div>
+    <div id="caseResult" class="hidden">
+      <div class="result-skin" id="resultSkin"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+        <button class="btn btn-green" id="sellBtn" onclick="sellLastSkin()">💰 Продать за <span id="sellPriceTxt">0</span>$</button>
+        <button class="btn btn-blue" onclick="keepLastSkin()">🎒 Оставить в инвентаре</button>
+        <button class="btn btn-gold" id="againBtn" onclick="openAgain()">📦 Открыть ещё</button>
+        <button class="btn btn-dark" onclick="closeCaseModal()">Закрыть</button>
+      </div>
+    </div>
+    <div id="caseLoading" style="color:var(--muted)">Крутим рулетку скинов...</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATA ============
+const RARITY = {
+  consumer:{name:'Ширпотреб', color:'#b0c3d9'},
+  milspec:{name:'Армейский', color:'#4b69ff'},
+  restricted:{name:'Запрещённый', color:'#8847ff'},
+  classified:{name:'Засекреченный', color:'#d32ce6'},
+  covert:{name:'Тайный', color:'#eb4b4b'},
+  special:{name:'Редкий особый', color:'#e4ae39'}
+};
+
+// price = цена продажи скина в $
+const SKINS = [
+  // Ширпотреб
+  {w:'P250', n:'Песчаная дюна', r:'consumer', i:'🔫', p:18},
+  {w:'Glock-18', n:'Град', r:'consumer', i:'🔫', p:22},
+  {w:'USP-S', n:'Плейсхолдер', r:'consumer', i:'🔫', p:15},
+  {w:'MP9', n:'Дельта', r:'consumer', i:'🔫', p:20},
+  {w:'Nova', n:'Паломник', r:'consumer', i:'💥', p:16},
+  {w:'SG 553', n:'Пульс', r:'consumer', i:'🎯', p:25},
+  {w:'Desert Eagle', n:'Оксидное пламя', r:'consumer', i:'🦅', p:30},
+  {w:'AK-47', n:'Лесная роса', r:'consumer', i:'⭐', p:35},
+  {w:'M4A4', n:'Хвост феникса', r:'consumer', i:'🔥', p:28},
+  {w:'AWP', n:'Электрический улей', r:'consumer', i:'🎯', p:40},
+  // Армейский
+  {w:'Desert Eagle', n:'Кобальтовое покрытие', r:'milspec', i:'🦅', p:65},
+  {w:'AK-47', n:'Синяя ламинация', r:'milspec', i:'⭐', p:80},
+  {w:'M4A1-S', n:'Тёмно-синий тигр', r:'milspec', i:'🐯', p:75},
+  {w:'AWP', n:'Азимов', r:'milspec', i:'🎯', p:95},
+  {w:'Negev', n:'Львиная лапа', r:'milspec', i:'🦁', p:70},
+  {w:'M249', n:'Паломник', r:'milspec', i:'💥', p:60},
+  {w:'FAMAS', n:'Колония', r:'milspec', i:'🎖️', p:55},
+  {w:'Galil AR', n:'Тёмно-синий тигр', r:'milspec', i:'🐯', p:68},
+  {w:'P90', n:'Тёплый взгляд', r:'milspec', i:'👁️', p:72},
+  {w:'Desert Eagle', n:'Полевые заметки', r:'milspec', i:'🦅', p:58},
+  // Запрещённый
+  {w:'Desert Eagle', n:'Кобальтовое покрытие', r:'restricted', i:'🦅', p:220},
+  {w:'AK-47', n:'Красная линия', r:'restricted', i:'⭐', p:320},
+  {w:'AWP', n:'Азимов', r:'restricted', i:'🎯', p:280},
+  {w:'M4A1-S', n:'Гиперзверь', r:'restricted', i:'🐯', p:260},
+  {w:'M4A4', n:'Вой', r:'restricted', i:'🔥', p:240},
+  {w:'Negev', n:'Львиная лапа', r:'restricted', i:'🦁', p:200},
+  {w:'USP-S', n:'Килл-конфёрмед', r:'restricted', i:'🔫', p:210},
+  {w:'Glock-18', n:'Градиент', r:'restricted', i:'🌈', p:300},
+  {w:'AK-47', n:'Вулкан', r:'restricted', i:'🌋', p:350},
+  {w:'AWP', n:'Гиперзверь', r:'restricted', i:'🐯', p:270},
+  // Засекреченный
+  {w:'Desert Eagle', n:'Пламя', r:'classified', i:'🔥', p:900},
+  {w:'AK-47', n:'Вулкан', r:'classified', i:'🌋', p:1100},
+  {w:'AWP', n:'Азимов', r:'classified', i:'🎯', p:850},
+  {w:'M4A4', n:'Вой', r:'classified', i:'🔥', p:800},
+  {w:'M4A1-S', n:'Вой', r:'classified', i:'🔥', p:950},
+  {w:'Negev', n:'Мьёльнир', r:'classified', i:'⚡', p:700},
+  {w:'AK-47', n:'Азимов', r:'classified', i:'⭐', p:1200},
+  {w:'Desert Eagle', n:'Азимов', r:'classified', i:'🦅', p:750},
+  // Тайный
+  {w:'Desert Eagle', n:'Пламя', r:'covert', i:'🔥', p:2800},
+  {w:'AK-47', n:'Азимов', r:'covert', i:'⭐', p:3500},
+  {w:'AWP', n:'Драконова легенда', r:'covert', i:'🐉', p:4000},
+  {w:'M4A1-S', n:'Вой', r:'covert', i:'🔥', p:2600},
+  {w:'M4A4', n:'Азимов', r:'covert', i:'🔥', p:2400},
+  {w:'AK-47', n:'Красная линия', r:'covert', i:'⭐', p:2200},
+  {w:'AWP', n:'Азимов', r:'covert', i:'🎯', p:3000},
+  {w:'Negev', n:'Мьёльнир', r:'covert', i:'⚡', p:2000},
+  // Редкий особый — ножи и перчатки
+  {w:'★ Нож-бабочка', n:'Градиент', r:'special', i:'🦋', p:15000},
+  {w:'★ Керамбит', n:'Волны', r:'special', i:'🦷', p:18000},
+  {w:'★ Керамбит', n:'Градиент', r:'special', i:'🌈', p:22000},
+  {w:'★ Керамбит', n:'Ультрафиолет', r:'special', i:'🟣', p:12000},
+  {w:'★ Нож с лезвием-крюком', n:'Градиент', r:'special', i:'🪝', p:14000},
+  {w:'★ Нож Хантинг', n:'Волны', r:'special', i:'🏹', p:11000},
+  {w:'★ Нож Боуи', n:'Градиент', r:'special', i:'🔪', p:13000},
+  {w:'★ Нож Фальшион', n:'Волны', r:'special', i:'⚔️', p:12500},
+  {w:'★ Тычковый нож', n:'Градиент', r:'special', i:'🗡️', p:16000},
+  {w:'★ Перчатки', n:'Градиент', r:'special', i:'🧤', p:20000},
+  {w:'★ Перчатки', n:'Волны', r:'special', i:'🧤', p:17000},
+  {w:'★ Перчатки', n:'Ультрафиолет', r:'special', i:'🧤', p:10500},
+  {w:'★ Нож-бабочка', n:'Волны', r:'special', i:'🦋', p:17500},
+  {w:'★ Керамбит', n:'Поверхность закалки', r:'special', i:'🔥', p:25000},
+];
+
+const CASES = [
+  {id:'start', name:'Стартовый кейс', price:50, icon:'📦', color:'#b0c3d9', desc:'Для новичков. Дешёвый и безопасный.', chances:{consumer:55,milspec:32,restricted:10,classified:2.5,covert:0.5,special:0}},
+  {id:'rare', name:'Редкий кейс', price:150, icon:'💙', color:'#4b69ff', desc:'Больше синих и фиолетовых скинов.', chances:{consumer:20,milspec:45,restricted:25,classified:8,covert:1.8,special:0.2}},
+  {id:'superrare', name:'Сверх редкий кейс', price:350, icon:'💜', color:'#8847ff', desc:'Фиолетовые и розовые скины чаще.', chances:{consumer:5,milspec:25,restricted:40,classified:22,covert:7,special:1}},
+  {id:'epic', name:'Эпический кейс', price:500, icon:'🩷', color:'#d32ce6', desc:'Розовые и красные скины.', chances:{consumer:0,milspec:10,restricted:35,classified:35,covert:17,special:3}},
+  {id:'gold', name:'Золотой кейс', price:750, icon:'🥇', color:'#e4ae39', desc:'Высокий шанс на нож или перчатки!', chances:{consumer:0,milspec:5,restricted:25,classified:35,covert:25,special:10}},
+  {id:'legendary', name:'Легендарный кейс', price:1000, icon:'🔴', color:'#eb4b4b', desc:'Красные скины и золотые ножи.', chances:{consumer:0,milspec:0,restricted:15,classified:35,covert:35,special:15}},
+  {id:'secret', name:'Секретный кейс', price:1000, icon:'🤫', color:'#22c55e', desc:'Азарт! 20% шанс на нож, но может выпасть ширпотреб.', chances:{consumer:30,milspec:20,restricted:10,classified:10,covert:10,special:20}},
+  {id:'mythical', name:'Мифический кейс', price:1500, icon:'🔮', color:'#a855f7', desc:'Очень дорогие скины внутри.', chances:{consumer:0,milspec:0,restricted:10,classified:30,covert:40,special:20}},
+  {id:'ghost', name:'Призрачный кейс', price:2000, icon:'👻', color:'#94a3b8', desc:'Только розовые, красные и золотые!', chances:{consumer:0,milspec:0,restricted:0,classified:20,covert:50,special:30}},
+  {id:'divine', name:'Божественный кейс', price:5000, icon:'👑', color:'#f59e0b', desc:'Максимальный шанс на керамбит и перчатки.', chances:{consumer:0,milspec:0,restricted:0,classified:10,covert:45,special:45}},
+];
+
+// ============ STATE ============
+let balance = 1000;
+let inventory = [];
+let stats = {cases:0, games:0, bigWin:0};
+let lastSkin = null;
+let lastCase = null;
+let bonusClaimed = false;
+
+function save(){
+  localStorage.setItem('csgo_casino', JSON.stringify({balance, inventory, stats, bonusClaimed}));
+}
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem('csgo_casino'));
+    if(d){ balance=d.balance??1000; inventory=d.inventory||[]; stats=d.stats||{cases:0,games:0,bigWin:0}; bonusClaimed=!!d.bonusClaimed; }
+  }catch(e){}
+}
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
+function updateUI(){
+  document.getElementById('balanceVal').textContent = fmt(balance);
+  document.getElementById('stBalance').textContent = fmt(balance)+' $';
+  document.getElementById('stCases').textContent = stats.cases;
+  document.getElementById('stGames').textContent = stats.games;
+  document.getElementById('stBigWin').textContent = fmt(stats.bigWin)+' $';
+  const invVal = inventory.reduce((s,x)=>s+x.p,0);
+  document.getElementById('stInvVal').textContent = fmt(invVal)+' $';
+  document.getElementById('invCount').textContent = inventory.length;
+  document.getElementById('invTotalCount').textContent = inventory.length;
+  document.getElementById('invTotalPrice').textContent = fmt(invVal)+' $';
+  document.getElementById('bonusBtn').style.display = bonusClaimed ? 'none' : '';
+  renderInventory();
+  save();
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function addWin(amount){
+  balance += amount;
+  if(amount>stats.bigWin) stats.bigWin=amount;
+  updateUI();
+}
+function confetti(){
+  const colors=['#f59e0b','#22c55e','#3b82f6','#ec4899','#e4ae39','#fff'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div'); c.className='confetti';
+    c.style.left=Math.random()*100+'vw'; c.style.background=colors[i%colors.length];
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(c);
+    c.animate([{transform:'translateY(0) rotate(0deg)',opacity:1},{transform:`translateY(105vh) rotate(${Math.random()*720-360}deg)`,opacity:0}],{duration:1800+Math.random()*1200,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>c.remove();
+  }
+}
+// sound
+let audioCtx=null;
+function beep(freq=600,dur=0.06,type='sine',vol=0.08){
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq; g.gain.value=vol;
+    o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur); o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function winSound(){ beep(523,.12); setTimeout(()=>beep(659,.12),120); setTimeout(()=>beep(784,.2),240); }
+function loseSound(){ beep(220,.2,'sawtooth',.05); }
+
+// ============ TABS ============
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+name));
+}
+
+// ============ CASES ============
+function renderCases(){
+  const grid=document.getElementById('casesGrid');
+  grid.innerHTML = CASES.map(c=>{
+    const best = Object.entries(c.chances).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1])[0];
+    return `<div class="case-card" style="--cc:${c.color}">
+      <div class="case-icon">${c.icon}</div>
+      <div class="case-name">${c.name}</div>
+      <div class="case-desc">${c.desc}</div>
+      <div class="case-price">${fmt(c.price)} $ <small>за кейс</small></div>
+      <div class="case-chances">Топ дроп: <span style="color:${RARITY[best[0]].color};font-weight:800">${RARITY[best[0]].name} ${best[1]}%</span><br>Нож/перчатки: <b style="color:${RARITY.special.color}">${c.chances.special||0}%</b></div>
+      <button class="btn btn-gold" style="width:100%" onclick="openCase('${c.id}')" ${balance<c.price?'disabled':''}>📦 Открыть за ${fmt(c.price)}$</button>
+    </div>`;
+  }).join('');
+}
+function pickRarity(chances){
+  let total=Object.values(chances).reduce((a,b)=>a+b,0);
+  let r=Math.random()*total;
+  for(const [k,v] of Object.entries(chances)){ r-=v; if(r<=0) return k; }
+  return 'consumer';
+}
+function pickSkin(caseObj){
+  const rarity = pickRarity(caseObj.chances);
+  const pool = SKINS.filter(s=>s.r===rarity);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function openCase(caseId){
+  const caseObj = CASES.find(c=>c.id===caseId);
+  if(balance < caseObj.price){ toast('❌ Не хватает денег! Продай скин или забери бонус.'); return; }
+  balance -= caseObj.price;
+  stats.cases++;
+  lastCase = caseObj;
+  lastSkin = pickSkin(caseObj);
+  updateUI(); renderCases();
+
+  // build strip: 49 random + winning last
+  const strip=document.getElementById('strip');
+  strip.style.transition='none'; strip.style.transform='translateX(0)';
+  let html='';
+  for(let i=0;i<49;i++){
+    const s=pickSkin(caseObj);
+    html+=stripItem(s);
+  }
+  html+=stripItem(lastSkin);
+  strip.innerHTML=html;
+
+  document.getElementById('caseModal').classList.add('open');
+  document.getElementById('caseResult').classList.add('hidden');
+  document.getElementById('caseLoading').classList.remove('hidden');
+  document.getElementById('caseModalTitle').textContent = `${caseObj.icon} Открываем: ${caseObj.name}`;
+
+  // animate
+  const itemW = 138; // 130 + 8 gap
+  const target = -(49*itemW) + 0; // center winning item approx
+  // center offset: strip has padding-left 50%, so translate to align last item center
+  const finalX = -(49*itemW);
+  requestAnimationFrame(()=>{
+    strip.style.transition='transform 6s cubic-bezier(.08,.9,.08,1)';
+    strip.style.transform=`translateX(${finalX}px)`;
+  });
+  // tick sounds
+  let ticks=0;
+  const tickInt=setInterval(()=>{ beep(800+Math.random()*400,.03,'square',.03); if(++ticks>40) clearInterval(tickInt); },130);
+
+  setTimeout(()=>{
+    clearInterval(tickInt);
+    showCaseResult();
+  },6200);
+}
+function stripItem(s){
+  const col=RARITY[s.r].color;
+  return `<div class="strip-item" style="border-top:4px solid ${col}">
+    <div class="ic">${s.i}</div><div class="nm">${s.w}<br>${s.n}</div><div class="rr" style="color:${col}">${RARITY[s.r].name}</div>
+  </div>`;
+}
+function showCaseResult(){
+  document.getElementById('caseLoading').classList.add('hidden');
+  document.getElementById('caseResult').classList.remove('hidden');
+  const s=lastSkin, col=RARITY[s.r].color;
+  const box=document.getElementById('resultSkin');
+  box.style.setProperty('--rc',col);
+  box.innerHTML=`<div class="ic">${s.i}</div>
+    <div style="color:${col};font-weight:900">${RARITY[s.r].name}</div>
+    <div class="nm">${s.w} | ${s.n}</div>
+    <div style="color:#7ee787;font-weight:900;font-size:20px;margin-top:6px">Цена продажи: ${fmt(s.p)} $</div>`;
+  document.getElementById('sellPriceTxt').textContent=fmt(s.p);
+  document.getElementById('caseModalTitle').textContent='🎉 Выпал скин!';
+  if(s.r==='special' || s.r==='covert'){ confetti(); winSound(); }
+  else if(s.r==='classified'){ winSound(); }
+  else beep(660,.15);
+}
+function sellLastSkin(){
+  if(!lastSkin) return;
+  addWin(lastSkin.p);
+  toast(`💰 Скин продан за ${fmt(lastSkin.p)}$! Баланс: ${fmt(balance)}$`);
+  lastSkin=null;
+  closeCaseModal();
+}
+function keepLastSkin(){
+  if(!lastSkin) return;
+  inventory.push({...lastSkin, uid:Date.now()+Math.random()});
+  toast(`🎒 ${lastSkin.w} | ${lastSkin.n} добавлен в инвентарь!`);
+  lastSkin=null;
+  updateUI();
+  closeCaseModal();
+}
+function openAgain(){
+  if(lastCase) openCase(lastCase.id);
+}
+function closeCaseModal(){
+  document.getElementById('caseModal').classList.remove('open');
+  renderCases();
+}
+
+// ============ INVENTORY ============
+function renderInventory(){
+  const grid=document.getElementById('inventoryGrid');
+  if(inventory.length===0){
+    grid.innerHTML=`<div class="empty"><div>🎒</div><b>Инвентарь пуст</b><br>Открой кейс и сохрани скин — потом продашь его за деньги!<br><br><button class="btn btn-gold" onclick="switchTab('cases')">📦 К кейсам</button></div>`;
+    return;
+  }
+  grid.innerHTML=`<div class="inv-grid">`+inventory.map(s=>{
+    const col=RARITY[s.r].color;
+    return `<div class="skin-card" style="--rc:${col}">
+      <div class="skin-icon">${s.i}</div>
+      <div class="skin-weapon">${s.w}</div>
+      <div class="skin-name">${s.n}</div>
+      <div class="skin-rarity">${RARITY[s.r].name}</div>
+      <div class="skin-price">${fmt(s.p)} $</div>
+      <button class="btn btn-green btn-sm" style="width:100%" onclick="sellSkin('${s.uid}')">💰 Продать</button>
+    </div>`;
+  }).join('')+`</div>`;
+}
+function sellSkin(uid){
+  const idx=inventory.findIndex(x=>String(x.uid)===String(uid));
+  if(idx<0) return;
+  const s=inventory[idx];
+  inventory.splice(idx,1);
+  addWin(s.p);
+  toast(`💰 Продан ${s.w} | ${s.n} за ${fmt(s.p)}$`);
+}
+function sellAll(){
+  if(inventory.length===0){ toast('Инвентарь пуст!'); return; }
+  const total=inventory.reduce((a,b)=>a+b.p,0);
+  inventory=[];
+  addWin(total);
+  toast(`💰 Всё продано за ${fmt(total)}$!`);
+  confetti();
+}
+function sortInventory(){
+  inventory.sort((a,b)=>b.p-a.p);
+  updateUI();
+  toast('↕ Отсортировано по цене');
+}
+
+// ============ GAMES COMMON ============
+function getBet(){
+  let v=parseInt(document.getElementById('betInput').value)||0;
+  if(v<10){ toast('Минимальная ставка — 10$'); return null; }
+  if(v>balance){ toast('❌ Не хватает денег на ставку!'); return null; }
+  return v;
+}
+function setBet(v){ document.getElementById('betInput').value=v; }
+function betHalf(){ const el=document.getElementById('betInput'); el.value=Math.max(10,Math.floor((parseInt(el.value)||0)/2)); }
+function betDouble(){ const el=document.getElementById('betInput'); el.value=(parseInt(el.value)||0)*2; }
+function betMax(){ document.getElementById('betInput').value=balance; }
+function pickChoice(containerId, el){
+  document.querySelectorAll('#'+containerId+' .choice').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+function getChoice(containerId){
+  const el=document.querySelector('#'+containerId+' .choice.active');
+  return el ? el.dataset.v : null;
+}
+function selectGame(name, btn){
+  document.querySelectorAll('.game-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.game-view').forEach(v=>v.classList.add('hidden'));
+  document.getElementById('game-'+name).classList.remove('hidden');
+}
+function placeBet(bet){
+  balance-=bet; stats.games++; updateUI();
+}
+function finishGame(boxId, html, payout, bet){
+  document.getElementById(boxId).innerHTML=html;
+  if(payout>0){
+    addWin(payout);
+    winSound();
+    if(payout>=bet*3) confetti();
+  } else {
+    loseSound();
+  }
+  updateUI();
+}
+const DICE_FACES=['⚀','⚁','⚂','⚃','⚄','⚅'];
+
+// DICE
+function playDice(){
+  const bet=getBet(); if(bet===null) return;
+  const choice=getChoice('diceChoices');
+  placeBet(bet);
+  const btn=document.getElementById('diceBtn'); btn.disabled=true;
+  const box=document.getElementById('diceResult');
+  let spins=0;
+  const iv=setInterval(()=>{ box.innerHTML=`<div class="dice-face">${DICE_FACES[Math.floor(Math.random()*6)]}${DICE_FACES[Math.floor(Math.random()*6)]}</div>`; beep(500,.04); if(++spins>10) clearInterval(iv); },90);
+  setTimeout(()=>{
+    const d1=Math.floor(Math.random()*6)+1, d2=Math.floor(Math.random()*6)+1, sum=d1+d2;
+    let win=false, mult=0;
+    if(choice==='over' && sum>7){win=true;mult=2;}
+    if(choice==='under' && sum<7){win=true;mult=2;}
+    if(choice==='equal' && sum===7){win=true;mult=4;}
+    const payout=win?bet*mult:0;
+    finishGame('diceR
